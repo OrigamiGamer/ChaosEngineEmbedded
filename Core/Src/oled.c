@@ -313,7 +313,7 @@ inline void OLED_Graphic_DrawLine(int16_t x1, int16_t y1, int16_t x2, int16_t y2
 
 void OLED_TestFrame(uint32_t delta_time) {
     // OLED_TestFrame_Fps(delta_time);
-    OLED_TestFrame_ObliqueLine(delta_time);
+    OLED_TestFrame_Line(delta_time);
 }
 
 void OLED_TestFrame_Fps(uint32_t delta_time) {
