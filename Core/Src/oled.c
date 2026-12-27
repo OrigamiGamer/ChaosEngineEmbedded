@@ -333,7 +333,7 @@ void OLED_TestFrame_Fps(uint32_t delta_time) {
     OLED_GRAM[0][59] |= (0x01 << 4) | (0x01 << 5);
 }
 
-inline void OLED_TestFrame_ObliqueLine(uint32_t delta_time) {
+inline void OLED_TestFrame_Line(uint32_t delta_time) {
     // // an oblique line.
     // for (int16_t x = 0; x < OLED_MAX_WIDTH; x++) {
     //     OLED_Graphic_DrawPixel(x, x / 2);

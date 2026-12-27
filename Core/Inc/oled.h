@@ -69,7 +69,7 @@ extern "C"
 
     void OLED_TestFrame_Fps(uint32_t delta_time);
 
-    void OLED_TestFrame_ObliqueLine(uint32_t delta_time);
+    void OLED_TestFrame_Line(uint32_t delta_time);
 
 #ifdef __cplusplus
 }
