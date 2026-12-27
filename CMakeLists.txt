@@ -23,7 +23,7 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 # Set the project name
-set(CMAKE_PROJECT_NAME demo-2)
+set(CMAKE_PROJECT_NAME demo-chaos)
 
 # Enable compile command to ease indexing with e.g. clangd
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
@@ -47,19 +47,8 @@ target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
     USE_HAL_DRIVER
 )
 
-set(CHAOS_SOURCES
-    Chaos/Engine/Source/Core/Queue.cpp
-    Chaos/Engine/Source/Core/Engine.cpp
-)
-
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    # Add user sources here
-    ${CHAOS_SOURCES}
-    Core/Src/oled.c
-    Core/Src/main.c
-    Core/Src/cpp_test.cpp
-
     # chaos driver
     Chaos/Drivers/Source/chrono.cpp
 
@@ -68,6 +57,11 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Chaos/Engine/Source/Core/System.cpp
     Chaos/Engine/Source/Core/Engine.cpp
     Chaos/Engine/Source/Core/Queue.cpp
+
+    # Add user sources here
+    Core/Src/oled.c
+    Core/Src/main.c
+    Core/Src/cpp_test.cpp
 )
 
 # Add include paths

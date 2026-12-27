@@ -27,7 +27,7 @@ namespace chaos::core {
 
 } // namespace chaos::core
 
-#endif
+#endif // CHAOS_QUEUE_H
 
 // namespace chaos::test {
 

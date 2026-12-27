@@ -1,25 +1,59 @@
 #include "cpp_test.h"
-#include <cstdio>
 
-template <typename T> class Base {
-  public:
-    char *name;
-    T value;
+#include "Core/Base.h"
+#include "Core/Engine.h"
+#include "Engine/Chaos.h"
 
-    Base() = default;
-    ~Base() = default;
+#include "bool_table_reg.h"
+#include "main.h"
+#include "oled.h"
 
-    void setName();
-    char *getName();
-};
+namespace chaos {
 
-void cpp_main() {
-    // Base<int> base;
-    // base.name = (char *)"a test base object";
-    // base.value = 114;
-    // printf("%c, %d", *base.name, base.value);
+    enum KEY_INDEX
+    {
+        INDEX_KEY1 = 0
+    };
+
+    struct
+    {
+        bool is_down = false;
+        bool is_updated = false;
+    } g_key_states[32];
+
+    class Program : public core::Base {
+    public:
+        Program() {};
+        ~Program() {};
+
+        void update()
+        {
+            if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_15) == GPIO_PIN_SET)
+            {
+                HAL_Delay(10);
+            }
+            else
+            {
+                if (g_key_states[INDEX_KEY1].is_down == false && g_key_states[INDEX_KEY1].is_updated == true)
+                {
+                    g_key_states[INDEX_KEY1].is_updated = false;
+                    HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
+                }
+            }
+
+            OLED_NewFrame();
+            OLED_TestFrame();
+            OLED_ShowFrame();
+        }
+    };
+
+} // namespace chaos
+
+void cpp_main()
+{
+    using namespace chaos;
+    core::Engine engine;
+    Program program;
+    engine.push(program);
+    engine.start();
 }
-
-template <typename T> void Base<T>::setName() {}
-
-template <typename T> char* Base<T>::getName() { return name; }

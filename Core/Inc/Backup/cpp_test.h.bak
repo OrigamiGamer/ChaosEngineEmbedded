@@ -1,5 +1,5 @@
-#ifndef TSET_H
-#define TSET_H
+#ifndef CPP_TEST_H
+#define CPP_TEST_H
 
 extern "C" void cpp_main();
 

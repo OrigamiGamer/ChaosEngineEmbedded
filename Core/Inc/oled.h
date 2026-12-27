@@ -20,8 +20,7 @@ extern "C"
 
     // ======== Middle Layer ========
 
-    typedef enum
-    {
+    typedef enum {
         OLED_COLOR_MODE_NORMAL = 0,
         OLED_COLOR_MODE_INVERSE
     } OLED_ColorMode;
@@ -31,10 +30,19 @@ extern "C"
     void OLED_SetDisplay_ON();
     void OLED_SetDisplay_OFF();
 
+    /**
+     * @brief Initialize OLED device.
+     */
     void OLED_Init();
 
+    /**
+     * @brief Set current page and column.
+     */
     void OLED_SetPosition(uint32_t page, uint32_t column);
 
+    /**
+     * @brief Set pixels of current column. 8 bits of a register for 8 pixels.
+     */
     void OLED_SetPixels(uint8_t reg_pixels);
     void OLED_SetPixelsBuffer(uint8_t* reg_pixels_buffer, uint32_t size);
 
@@ -44,11 +52,24 @@ extern "C"
 
     // ======== High Layer - Graphic Interface ========
 
-    void OLED_Graphic_DrawPixel(uint16_t x, uint16_t y);
+    /**
+     * @brief Draw a pixel.
+     * @note The range of parameters: `x`: `0-127`, `y`: `0-63`.
+     */
+    void OLED_Graphic_DrawPixel(int16_t x, int16_t y);
+
+    /**
+     * @brief Draw a line by Bresenham.
+     */
+    void OLED_Graphic_DrawLine(int16_t x1, int16_t y1, int16_t x2, int16_t y2);
 
     // ======== Debug ========
 
-    void OLED_TestFrame();
+    void OLED_TestFrame(uint32_t delta_time);
+
+    void OLED_TestFrame_Fps(uint32_t delta_time);
+
+    void OLED_TestFrame_ObliqueLine(uint32_t delta_time);
 
 #ifdef __cplusplus
 }

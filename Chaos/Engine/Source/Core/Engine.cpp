@@ -24,7 +24,7 @@ namespace chaos::core {
             }
 
             _currentTime = System::getCurrentTime();
-            _deltaTime = _currentTime - lastTime;
+            deltaTime = _currentTime - lastTime;
             lastTime = _currentTime;
         }
     }
@@ -36,10 +36,11 @@ namespace chaos::core {
 
     bool Engine::push(core::Base& object)
     {
-        if (sizeof(_objects) / sizeof(Base) < CHAOS_MAX_PROGRAM_COUNT)
+        if (_object_back < CHAOS_MAX_PROGRAM_COUNT - 1)
         {
-            _objects[_object_back] = &object;
             _object_back++;
+            _objects[_object_back] = &object;
+            object.engine = this;
             return true;
         }
         return false;

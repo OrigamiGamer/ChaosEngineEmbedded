@@ -33,8 +33,6 @@ extern "C"
     /* Private includes ----------------------------------------------------------*/
     /* USER CODE BEGIN Includes */
 
-#include "bool_table_reg.h"
-
     /* USER CODE END Includes */
 
     /* Exported types ------------------------------------------------------------*/
@@ -64,23 +62,6 @@ extern "C"
     /* Private defines -----------------------------------------------------------*/
 
     /* USER CODE BEGIN Private defines */
-
-    enum KEY_STATE
-    {
-        STATE_UP = FALSE,
-        STATE_DOWN = TRUE
-    };
-
-    enum INDEX_KEY
-    {
-        INDEX_KEY1 = INDEX_BEGIN,
-        INDEX_KEY2
-    };
-
-    extern uint16_t g_key_states;
-
-    extern uint8_t g_uart_data[4];
-    extern const uint8_t g_uart_data_recv_size;
 
     /* USER CODE END Private defines */
 

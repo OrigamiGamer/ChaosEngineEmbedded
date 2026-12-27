@@ -12,4 +12,4 @@ namespace chaos::core {
 
 } // namespace chaos::core
 
-#endif
+#endif // CHAOS_SYSTEM_H

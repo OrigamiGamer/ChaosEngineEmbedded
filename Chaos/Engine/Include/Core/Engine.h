@@ -13,11 +13,12 @@ namespace chaos::core {
     private:
         bool _terminated = false;
         uint32_t _currentTime = 0;
-        uint32_t _deltaTime = 0;
         Base* _objects[CHAOS_MAX_PROGRAM_COUNT] = {};
-        uint16_t _object_back = 0;
+        int32_t _object_back = -1;
 
     public:
+        uint32_t deltaTime = 0;
+
         Engine();
 
         ~Engine() = default;

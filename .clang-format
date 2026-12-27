@@ -16,6 +16,9 @@ BraceWrapping:
   AfterStruct: false
   AfterFunction: false
 
+# 行宽
+ColumnLimit: 0
+
 ---
 Language: Cpp
 BasedOnStyle: Microsoft
@@ -32,10 +35,10 @@ BreakBeforeBraces: Custom
 BraceWrapping:
   AfterClass: false
   AfterControlStatement: Always
-  AfterEnum: true
+  AfterEnum: false
   AfterFunction: true
   AfterNamespace: false # 命名空间开括号不换行
-  AfterStruct: true
+  AfterStruct: false
   AfterUnion: true
   AfterExternBlock: true
   BeforeCatch: true

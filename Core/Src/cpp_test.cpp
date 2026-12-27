@@ -1,14 +1,23 @@
 #include "cpp_test.h"
 
-#include "Core/Base.h"
-#include "Core/Engine.h"
 #include "Engine/Chaos.h"
 
-#include "bool_table_reg.h"
+#include "Core/Base.h"
+#include "Core/Engine.h"
+
 #include "main.h"
 #include "oled.h"
 
 namespace chaos {
+
+    enum KEY_INDEX {
+        INDEX_KEY1 = 0
+    };
+
+    struct KeyState {
+        bool down = false;
+        // bool updated = false; // used when key states updated by engine loop
+    } g_keyStates[4];
 
     class Program : public core::Base {
     public:
@@ -20,25 +29,26 @@ namespace chaos {
             if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_15) == GPIO_PIN_SET)
             {
                 HAL_Delay(10);
-                if (BOOL_TABLE_REG_READ(g_key_states, INDEX_KEY1) == STATE_UP)
+                // 修复了GRAM内存访问越界，导致覆写g_keyState[0].down的问题。
+                // TODO: test the value of the g_keyStates[0].down
+                if (g_keyStates[INDEX_KEY1].down == false)
                 {
-                    BOOL_TABLE_REG_SET(g_key_states, INDEX_KEY1, STATE_DOWN);
-                    // KEY DOWN
+                    g_keyStates[INDEX_KEY1].down = true;
+                    // key down
                 }
             }
             else
             {
-                if (BOOL_TABLE_REG_READ(g_key_states, INDEX_KEY1) == STATE_DOWN)
+                if (g_keyStates[INDEX_KEY1].down == true)
                 {
-                    HAL_Delay(10);
-                    BOOL_TABLE_REG_SET(g_key_states, INDEX_KEY1, STATE_UP);
-                    // KEY UP
+                    g_keyStates[INDEX_KEY1].down = false;
+                    // key up
                     HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
                 }
             }
 
             OLED_NewFrame();
-            OLED_TestFrame();
+            OLED_TestFrame(engine->deltaTime);
             OLED_ShowFrame();
         }
     };

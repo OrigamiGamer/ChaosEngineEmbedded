@@ -56,15 +56,26 @@ uint32_t OLED_cmd_column_higher_bits = 0;
 
 uint8_t OLED_GRAM[OLED_MAX_PAGE][OLED_MAX_COLUMN]; // [page][column]
 
-// inline void OLED_Enable() {
-//     // set display on
-//     OLED_SendCmd(0xAF);
-// }
+inline void OLED_SetDisplay_ON() {
+    OLED_SendCmd(0x8D); // 电荷泵使能
+    OLED_SendCmd(0x14); // 开启电荷泵
+    OLED_Delay(100);
+    OLED_SendCmd(0xAF); // 点亮屏幕
+}
 
-// inline void OLED_Disable() {
-//     // set display off
-//     OLED_SendCmd(0xAE);
-// }
+inline void OLED_SetDisplay_OFF() {
+    OLED_SendCmd(0xAE); // 关闭屏幕
+    OLED_SendCmd(0x8D); // 电荷泵使能
+    OLED_SendCmd(0x10); // 关闭电荷泵
+}
+
+inline void OLED_SetColorMode(OLED_ColorMode mode) {
+    if (mode == OLED_COLOR_MODE_NORMAL) {
+        OLED_SendCmd(0xA6);
+    } else if (mode == OLED_COLOR_MODE_INVERSE) {
+        OLED_SendCmd(0xA7);
+    }
+}
 
 // Initialize OLED device.
 void OLED_Init() {
@@ -282,7 +293,6 @@ uint32_t OLED_timer = 0;
 uint32_t OLED_fps = 0;
 uint32_t OLED_counter = 0;
 void OLED_TestFrame() {
-
     // // frames per second
     // OLED_timer += delta_time;
     // OLED_frame++;
@@ -295,7 +305,7 @@ void OLED_TestFrame() {
     // memset(OLED_GRAM[0], (0x01 << 3), OLED_fps);
     // OLED_GRAM[0][59] |= (0x01 << 4) | (0x01 << 5);
 
-    // many oblique lines
+    // // many oblique lines
     // uint8_t index = 0;
     // for (uint32_t page = 0; page < OLED_MAX_PAGE; page++) {
     //     for (uint32_t column = 0; column < OLED_MAX_COLUMN; column++) {

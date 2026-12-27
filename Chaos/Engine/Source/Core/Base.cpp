@@ -10,4 +10,8 @@ namespace chaos::core {
     {
     }
 
+    void Base::update()
+    {
+    }
+
 } // namespace chaos::core

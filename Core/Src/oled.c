@@ -7,6 +7,7 @@
 #include "stm32f1xx_hal_i2c.h"
 
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define I2C_OLED_ADDRESS (0x3C << 1)
@@ -77,7 +78,6 @@ inline void OLED_SetColorMode(OLED_ColorMode mode) {
     }
 }
 
-// Initialize OLED device.
 void OLED_Init() {
     uint8_t ssd1306_init_cmds[] = {
 
@@ -211,14 +211,12 @@ void OLED_Init() {
     OLED_SendCmds(ssd1306_init_cmds, sizeof(ssd1306_init_cmds));
 }
 
-// Set current page and column.
 inline void OLED_SetPosition(uint32_t page, uint32_t column) {
     OLED_cmd_page = 0xB0 | page;
     OLED_cmd_column_lower_bits = column & 0x0F;
     OLED_cmd_column_higher_bits = 0x10 | ((column & 0xF0) >> 4);
 }
 
-// Set pixels of current column. 8 bits of a register for 8 pixels.
 void OLED_SetPixels(uint8_t reg_pixels) {
     uint8_t cmds_set_pos[3] = {
         // set page
@@ -274,38 +272,74 @@ void OLED_ShowFrame() {
 
 // ======== High Layer - Graphic Interface ========
 
-inline void OLED_Graphic_DrawPixel(uint16_t x, uint16_t y) {
-    if (x > OLED_MAX_WIDTH || y > OLED_MAX_HEIGHT || x == 0 || y == 0) {
+inline void OLED_Graphic_DrawPixel(int16_t x, int16_t y) {
+    if (x < 0 || y < 0 || x >= OLED_MAX_WIDTH || y >= OLED_MAX_HEIGHT) {
         return;
     }
-    uint32_t page = y / OLED_MAX_LINE;
-    if (page == OLED_MAX_PAGE) {
-        page -= 1;
+    uint32_t page = (uint32_t)y / OLED_MAX_LINE;
+    uint8_t column = (uint8_t)x;
+    OLED_GRAM[page][column] |= 0x01 << (y % OLED_MAX_LINE);
+}
+
+inline void OLED_Graphic_DrawLine(int16_t x1, int16_t y1, int16_t x2, int16_t y2) {
+    int32_t x = x1;
+    int32_t y = y1;
+
+    int32_t dx = abs((int32_t)x2 - x);
+    int32_t dy = -abs((int32_t)y2 - y);
+    int32_t sx = x < x2 ? 1 : -1;
+    int32_t sy = y < y2 ? 1 : -1;
+    int32_t err = dx + dy;
+
+    while (1) {
+        OLED_Graphic_DrawPixel((int16_t)x, (int16_t)y);
+        if (x == x2 && y == y2) {
+            break;
+        }
+
+        int32_t e2 = 2 * err;
+        if (e2 >= dy) {
+            err += dy;
+            x += sx;
+        }
+        if (e2 <= dx) {
+            err += dx;
+            y += sy;
+        }
     }
-    uint8_t column = x;
-    OLED_GRAM[page][column] = 0x01 << (y % OLED_MAX_LINE);
 }
 
 // ======== Debug ========
 
-uint32_t OLED_frame = 0;
-uint32_t OLED_timer = 0;
-uint32_t OLED_fps = 0;
-uint32_t OLED_counter = 0;
-void OLED_TestFrame() {
-    // // frames per second
-    // OLED_timer += delta_time;
-    // OLED_frame++;
-    // if (OLED_timer >= 1000) {
-    //     OLED_fps = OLED_frame;
+void OLED_TestFrame(uint32_t delta_time) {
+    // OLED_TestFrame_Fps(delta_time);
+    OLED_TestFrame_ObliqueLine(delta_time);
+}
 
-    //     OLED_timer = 0;
-    //     OLED_frame = 0;
+void OLED_TestFrame_Fps(uint32_t delta_time) {
+    // frames per second
+    static uint32_t OLED_frame = 0;
+    static uint32_t OLED_timer = 0;
+    static uint32_t OLED_fps = 0;
+    OLED_timer += delta_time;
+    OLED_frame++;
+    if (OLED_timer >= 1000) {
+        OLED_fps = OLED_frame;
+
+        OLED_timer = 0;
+        OLED_frame = 0;
+    }
+    memset(OLED_GRAM[0], (0x01 << 3), OLED_fps);
+    OLED_GRAM[0][59] |= (0x01 << 4) | (0x01 << 5);
+}
+
+inline void OLED_TestFrame_ObliqueLine(uint32_t delta_time) {
+    // // an oblique line.
+    // for (int16_t x = 0; x < OLED_MAX_WIDTH; x++) {
+    //     OLED_Graphic_DrawPixel(x, x / 2);
     // }
-    // memset(OLED_GRAM[0], (0x01 << 3), OLED_fps);
-    // OLED_GRAM[0][59] |= (0x01 << 4) | (0x01 << 5);
 
-    // // many oblique lines
+    // // many oblique lines.
     // uint8_t index = 0;
     // for (uint32_t page = 0; page < OLED_MAX_PAGE; page++) {
     //     for (uint32_t column = 0; column < OLED_MAX_COLUMN; column++) {
@@ -317,8 +351,21 @@ void OLED_TestFrame() {
     //     }
     // }
 
-    // an oblique line
-    for (uint32_t x = 1; x <= OLED_MAX_WIDTH; x++) {
-        OLED_Graphic_DrawPixel(x, x / 2);
+    // a line with two points and easing animation.
+    static uint32_t OLED_timer_update = 0;
+    static uint32_t OLED_timer_inverse = 0;
+    static float OLED_y = 0;
+    static float OLED_target_y = 0;
+    OLED_timer_update += delta_time;
+    OLED_timer_inverse += delta_time;
+    if (OLED_timer_update >= 1) {
+        OLED_timer_update = 0;
+        OLED_y += (OLED_target_y - OLED_y) / 12;
     }
+    if (OLED_timer_inverse >= 1500) {
+        OLED_timer_inverse = 0;
+        OLED_target_y = (OLED_target_y == 63) ? 0 : 63;
+    }
+    // OLED_Graphic_DrawLine(0 + OLED_counter, 0, 127 - OLED_counter, 63);
+    OLED_Graphic_DrawLine(0 + 127 / 8, (uint16_t)OLED_y, 127 - 127 / 8, (uint16_t)OLED_y);
 }
