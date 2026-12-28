@@ -47,9 +47,9 @@ namespace chaos {
                 }
             }
 
-            OLED_NewFrame();
+            OLED_Graphic_NewFrame();
             OLED_TestFrame(engine->deltaTime);
-            OLED_ShowFrame();
+            OLED_Graphic_ShowFrame();
         }
     };
 

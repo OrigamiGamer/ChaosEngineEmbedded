@@ -20,20 +20,20 @@ extern "C"
 
     // ======== Middle Layer ========
 
+    /**
+     * @brief Initialize OLED device.
+     */
+    void OLED_Init();
+
+    void OLED_SetDisplay_ON();
+    void OLED_SetDisplay_OFF();
+
     typedef enum {
         OLED_COLOR_MODE_NORMAL = 0,
         OLED_COLOR_MODE_INVERSE
     } OLED_ColorMode;
 
     void OLED_SetColorMode(OLED_ColorMode mode);
-
-    void OLED_SetDisplay_ON();
-    void OLED_SetDisplay_OFF();
-
-    /**
-     * @brief Initialize OLED device.
-     */
-    void OLED_Init();
 
     /**
      * @brief Set current page and column.
@@ -52,11 +52,28 @@ extern "C"
 
     // ======== High Layer - Graphic Interface ========
 
+    void OLED_Graphic_NewFrame();
+
+    void OLED_Graphic_ShowFrame();
+
     /**
      * @brief Draw a pixel.
      * @note The range of parameters: `x`: `0-127`, `y`: `0-63`.
      */
     void OLED_Graphic_DrawPixel(int16_t x, int16_t y);
+
+    /**
+     * @brief Draw a circle by Bresenham.
+     * @param radius The radius of circle. `0`: Draw a point.
+     * @note Units: pixel.
+     */
+    void OLED_Graphic_DrawCircle(int16_t x, int16_t y, int16_t radius);
+
+    /**
+     * @brief Draw a filled circle.
+     * @note Units: pixel.
+     */
+    void OLED_Graphic_DrawFilledCircle(int16_t x, int16_t y, int16_t radius);
 
     /**
      * @brief Draw a line by Bresenham.

@@ -8,6 +8,8 @@ IndentWidth: 4
 # 短语句
 AllowShortEnumsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: false
+AllowShortIfStatementsOnASingleLine: true
+AllowShortLoopsOnASingleLine: true
 
 # 大括号
 BreakBeforeBraces: Custom
@@ -52,8 +54,8 @@ BraceWrapping:
 NamespaceIndentation: All
 
 # 短语句
-AllowShortIfStatementsOnASingleLine: false
-AllowShortLoopsOnASingleLine: false
+AllowShortIfStatementsOnASingleLine: true
+AllowShortLoopsOnASingleLine: true
 
 # 指针对齐
 PointerAlignment: Left
