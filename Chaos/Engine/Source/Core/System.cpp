@@ -9,4 +9,9 @@ namespace chaos::core {
         return driver::chrono::getTick();
     }
 
+    void System::delay(uint32_t time)
+    {
+        driver::chrono::delay(time);
+    }
+
 } // namespace chaos::core

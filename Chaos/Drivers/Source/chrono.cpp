@@ -19,4 +19,13 @@ namespace chaos::driver::chrono {
 #endif
     }
 
+    void delay(uint32_t time)
+    {
+#ifdef CHAOS_DRIVER_STM32
+        HAL_Delay(time);
+#else
+        // do nothing.
+#endif
+    }
+
 } // namespace chaos::driver::chrono

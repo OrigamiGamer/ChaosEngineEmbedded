@@ -2,6 +2,7 @@
 
 #include "i2c.h"
 #include "main.h"
+#include "math.h"
 #include "stm32f1xx_hal.h"
 #include "stm32f1xx_hal_def.h"
 #include "stm32f1xx_hal_i2c.h"
@@ -300,7 +301,34 @@ void OLED_Graphic_DrawCircle(int16_t x, int16_t y, int16_t radius) {
 }
 
 void OLED_Graphic_DrawFilledCircle(int16_t x, int16_t y, int16_t radius) {
-    // TODO
+    if (radius < 0) return;
+
+    int32_t cx = x;
+    int32_t cy = y;
+    int32_t r = radius;
+    int32_t r2 = r * r;
+
+    // 只扫描屏幕上实际可见的行
+    int32_t row_start = cy - r;
+    int32_t row_end = cy + r;
+    if (row_start < 0) row_start = 0;
+    if (row_end > OLED_MAX_HEIGHT - 1) row_end = OLED_MAX_HEIGHT - 1;
+
+    for (int32_t row = row_start; row <= row_end; row++) {
+        int32_t dy = row - cy;
+        int32_t dx = (int32_t)math_sqrt((uint32_t)(r2 - dy * dy));
+
+        // 把水平跨度裁剪到屏幕列范围
+        int32_t col_start = cx - dx;
+        int32_t col_end = cx + dx;
+        if (col_start < 0) col_start = 0;
+        if (col_end > OLED_MAX_WIDTH - 1) col_end = OLED_MAX_WIDTH - 1;
+
+        for (int32_t col = col_start; col <= col_end; col++) {
+            OLED_Graphic_DrawPixel((int16_t)col, (int16_t)row);
+        }
+    }
+    // TODO: test
 }
 
 void OLED_Graphic_DrawLine(int16_t x1, int16_t y1, int16_t x2, int16_t y2) {
@@ -336,7 +364,8 @@ void OLED_Graphic_DrawLine(int16_t x1, int16_t y1, int16_t x2, int16_t y2) {
 inline void OLED_TestFrame(uint32_t delta_time) {
     // OLED_TestFrame_Fps(delta_time);
     OLED_TestFrame_Line(delta_time);
-    OLED_Graphic_DrawCircle(127 / 2, 63 / 2, 30);
+    // OLED_Graphic_DrawCircle(127 / 2, 63 / 2, 30);
+    OLED_Graphic_DrawFilledCircle(127 / 2, 63 / 2, 30);
 }
 
 void OLED_TestFrame_Fps(uint32_t delta_time) {

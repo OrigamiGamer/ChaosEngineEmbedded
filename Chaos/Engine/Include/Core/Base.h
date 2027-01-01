@@ -1,8 +1,6 @@
 #ifndef CHAOS_BASE_H
 #define CHAOS_BASE_H
 
-#include <cstdint>
-
 namespace chaos::core {
 
     class Engine;

@@ -17,7 +17,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS ON)
 
 
-# Define the build type
+# Define the build type (if not defined)
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE "Debug")
 endif()
@@ -49,16 +49,8 @@ target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
 
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    # chaos driver
-    Chaos/Drivers/Source/chrono.cpp
-
-    # chaos engine
-    Chaos/Engine/Source/Core/Base.cpp
-    Chaos/Engine/Source/Core/System.cpp
-    Chaos/Engine/Source/Core/Engine.cpp
-    Chaos/Engine/Source/Core/Queue.cpp
-
     # Add user sources here
+    Core/Src/math.c
     Core/Src/oled.c
     Core/Src/main.c
     Core/Src/cpp_test.cpp
@@ -67,8 +59,6 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
-    Chaos
-    Chaos/Engine/Include
 )
 
 # Link directories setup
@@ -83,4 +73,16 @@ list(REMOVE_ITEM CMAKE_C_IMPLICIT_LINK_LIBRARIES ob)
 target_link_libraries(${CMAKE_PROJECT_NAME}
     stm32cubemx
     # Add user defined libraries
+)
+
+# Add compile options
+# target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE -O3)
+
+
+######## ChaosEngine-Embedded ########
+
+# Add ChaosEngine-Embedded library
+add_subdirectory(Chaos)
+target_link_libraries(${CMAKE_PROJECT_NAME}
+    ChaosEngine-Embedded
 )

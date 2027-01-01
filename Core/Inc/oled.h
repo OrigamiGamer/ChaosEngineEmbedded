@@ -1,12 +1,12 @@
 #ifndef OLED_H
 #define OLED_H
 
-#include <stdint.h>
-
 #ifdef __cplusplus
 extern "C"
 {
 #endif
+
+#include <stdint.h>
 
     // ======== Low Layer ========
 

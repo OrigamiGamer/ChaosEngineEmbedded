@@ -11,6 +11,10 @@ namespace chaos::core {
     {
     }
 
+    Engine::~Engine()
+    {
+    }
+
     void Engine::start()
     {
         _currentTime = System::getCurrentTime();

@@ -1,5 +1,6 @@
 #include "cpp_test.h"
 
+#include "Core/System.h"
 #include "Engine/Chaos.h"
 
 #include "Core/Base.h"
@@ -28,9 +29,7 @@ namespace chaos {
         {
             if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_15) == GPIO_PIN_SET)
             {
-                HAL_Delay(10);
-                // 修复了GRAM内存访问越界，导致覆写g_keyState[0].down的问题。
-                // TODO: test the value of the g_keyStates[0].down
+                core::System::delay(10);
                 if (g_keyStates[INDEX_KEY1].down == false)
                 {
                     g_keyStates[INDEX_KEY1].down = true;

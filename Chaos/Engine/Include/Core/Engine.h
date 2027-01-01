@@ -21,7 +21,7 @@ namespace chaos::core {
 
         Engine();
 
-        ~Engine() = default;
+        ~Engine();
 
         void start();
 
