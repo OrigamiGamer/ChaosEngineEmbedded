@@ -28,12 +28,12 @@ namespace chaos::core {
 
     int32_t Math::cos(int32_t agree)
     {
-        return Math::sin(agree + 90); // TODO: check
+        return Math::sin(agree + 90);
     }
 
     int32_t Math::normalize(int32_t value)
     {
-        return value >> 15; // TO FIX: -1 >> 15 = -1
+        return value >> 15;
     }
 
 } // namespace chaos::core

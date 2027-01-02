@@ -21,6 +21,9 @@ target_include_directories(${CHAOS_PROJECT_NAME} PUBLIC
     ${CMAKE_SOURCE_DIR}/Chaos/Engine/Include
 )
 
+# link libraries
+target_link_libraries(${CHAOS_PROJECT_NAME} stm32cubemx)
+
 
 ###### Engine ######
 
@@ -35,3 +38,4 @@ target_sources(${CHAOS_PROJECT_NAME} PRIVATE
     ${CMAKE_SOURCE_DIR}/Chaos/Engine/Source/Core/Queue.cpp
     ${CMAKE_SOURCE_DIR}/Chaos/Engine/Source/Core/Engine.cpp
 )
+

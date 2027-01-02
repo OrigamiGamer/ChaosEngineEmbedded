@@ -9,7 +9,7 @@ namespace chaos::core {
     public:
         /**
          * @note The value of sine is shifted left by 15 bits in binary at a scale of `32768`.
-         * @note To get the real value of the final result, shift it right by 15 bits, or use `Math::normalize()` on it.
+         * @note To get the real value, shift the final result right by 15 bits, or use `Math::normalize()` on it.
          * @note For example: real_result = (r * sin(a)) >> 15;
          * @note or: real_result = Math::normalize(r * sin(a));
          */
